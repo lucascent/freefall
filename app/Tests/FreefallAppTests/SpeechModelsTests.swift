@@ -58,7 +58,9 @@ import Testing
             throw CocoaError(.fileReadNoSuchFile)
         }
         m.install("parakeet:coreml") { Issue.record("Unexpected selection") }
-        m.remove("parakeet:coreml")
+        var removed: Bool?
+        m.remove("parakeet:coreml") { removed = $0 }
+        #expect(removed == false)
         #expect(m.working == nil)
     }
 
@@ -96,14 +98,14 @@ import Testing
         """)
         m.refresh()
         #expect(m.busy)
-        var removed = false
-        m.remove("parakeet:v3") { removed = true }
+        var removed: Bool?
+        m.remove("parakeet:v3") { removed = $0 }
         await wait(m) { !m.busy }
-        #expect(!removed)
+        #expect(removed == false)
         #expect(m.state("parakeet:v3") == .ready)
-        m.remove("parakeet:v3") { removed = true }
+        m.remove("parakeet:v3") { removed = $0 }
         await wait(m) { !m.busy }
-        #expect(removed)
+        #expect(removed == true)
         #expect(m.state("parakeet:v3") == .missing)
     }
 
