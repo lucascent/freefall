@@ -167,3 +167,16 @@ def test_swift_helper_without_models_fails_without_a_transcript(bench, tmp_path)
     result = subprocess.run([binary, tmp_path], input=b"", capture_output=True, timeout=30)
     assert result.returncode == 70
     assert result.stdout == b""
+
+
+def test_help_lists_replay_options_without_a_model_cache(tmp_path):
+    result = subprocess.run(
+        [sys.executable, str(SCRIPTS / "bench_parakeet.py"), "--coreml-dir", str(tmp_path), "--help"],
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert result.returncode == 0, result.stderr
+    for option in ("--coreml-dir", "--coreml-only", "--runs", "--output"):
+        assert option in result.stdout
+    assert not list(tmp_path.iterdir())
