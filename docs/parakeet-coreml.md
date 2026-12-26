@@ -11,15 +11,15 @@ runs on CPU. The default `parakeet:v3` selection stays on ONNX.
 1. [Prepare the pinned Core ML files](parakeet-coreml-models.md). Freefall
    reads an existing cache and verifies all 20 SHA-256 hashes. It never
    installs, updates or removes this copy.
-2. This version of the Apple silicon app bundles a small helper. For a
-   source install, use a native arm64 Python and Swift 6. Run `make venv`
+2. Build the helper from source using native arm64 Python and Swift 6.
+   This change leaves the distributed app unchanged. Run `make venv`
    if needed, then `make parakeet-coreml` in the checkout. Set `VENV`
    to the brain's virtual environment if it differs from `.venv`.
 3. Keep the standard `parakeet:v3` model installed for local fallback.
    In a source checkout this needs Python 3.12 or 3.13 and `.[local-stt]`.
    The native helper itself doesn't need the Python ONNX runtime.
 
-For an app using the default FluidAudio cache, open **Settings > Voice >
+For a source build using the default FluidAudio cache, open **Settings > Voice >
 Understand speech with** and select **Parakeet v3 (Core ML) · Experimental**.
 A new choice appears only after the helper and files pass the status check.
 A previous selection is kept even if its files go missing. To switch back,
